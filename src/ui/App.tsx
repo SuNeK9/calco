@@ -40,7 +40,7 @@ export function App() {
     const key = (e: KeyboardEvent) => {
       const shared = s.stage.value === 'shared';
       if ((!shared && s.stage.value !== 'traced') || e.ctrlKey || e.metaKey || e.altKey) return;
-      if ((e.target as HTMLElement).closest('button, select, input, a, dialog')) return;
+      if ((e.target as HTMLElement).closest('button, select, input, a, dialog, summary')) return;
       if (e.key === ' ') {
         e.preventDefault();
         s.togglePlay();
@@ -502,6 +502,29 @@ function RigSheet() {
   );
 }
 
+function Shortcuts() {
+  return (
+    <details class="shortcuts" onKeyDown={(e) => {
+      if (e.key === 'Escape') e.currentTarget.open = false;
+    }}>
+      <summary>{t('shortcuts')}</summary>
+      <div class="shortcut-list">
+        <dl>
+          <dt><kbd>{t('spaceKey')}</kbd></dt><dd>{t('togglePlay')}</dd>
+          {s.stage.value === 'traced' && <><dt><kbd>X</kbd></dt><dd>{t('switchSide')}</dd></>}
+        </dl>
+        <strong>{t('knobFocus')}</strong>
+        <dl>
+          <dt><kbd>{t('arrowKeys')}</kbd></dt><dd>{t('smallStep')}</dd>
+          <dt><kbd>{t('pageKeys')}</kbd></dt><dd>{t('largeStep')}</dd>
+          <dt><kbd>{t('limitKeys')}</kbd></dt><dd>{t('knobLimits')}</dd>
+          <dt><kbd>{t('deleteKey')}</kbd></dt><dd>{t('resetKnob')}</dd>
+        </dl>
+      </div>
+    </details>
+  );
+}
+
 function Dock() {
   const side = s.side.value;
   const live = s.liveInfo.value;
@@ -532,13 +555,11 @@ function Dock() {
         <button class="to-record" aria-pressed={side === 'record'} onClick={() => s.hear('record')}>{t('record')}</button>
         <button class="to-rig" aria-pressed={side === 'rig'} onClick={() => s.hear('rig')}>{t('yourRig')}</button>
       </div>}
-      {side === 'record' ? (
-        <div class="dock-options">
+      <div class="dock-options">
+        {side === 'record' ? <>
           <label class="check"><input type="radio" name="rec" checked={s.recordMode.value === 'guitar'} onChange={() => s.setRecordMode('guitar')} />{t('guitarOnly')}</label>
           <label class="check"><input type="radio" name="rec" checked={s.recordMode.value === 'song'} onChange={() => s.setRecordMode('song')} />{t('songMix')}</label>
-        </div>
-      ) : (
-        <div class="dock-options">
+        </> : <>
           <label class="field">
             {t('source')}
             <select value={s.source.value} onChange={(e) => {
@@ -573,8 +594,9 @@ function Dock() {
               <small>{t('feedback')}</small>
             </>
           )}
-        </div>
-      )}
+        </>}
+        <Shortcuts />
+      </div>
     </aside>
   );
 }
