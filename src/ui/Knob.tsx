@@ -12,6 +12,7 @@ interface Props {
   onChange: (v: number) => void;
 }
 const SWEEP = 270;
+const RESET_KEY = 'Delete';
 const at = (deg: number, r: number) => {
   const a = ((deg - 90) * Math.PI) / 180;
   return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
@@ -25,6 +26,7 @@ export function Knob({ label, value, min, max, step, mark, format, onChange }: P
   const big = (max - min) / 10;
   const key = (e: KeyboardEvent) => {
     const to: Record<string, number> = { ArrowUp: value + step, ArrowRight: value + step, ArrowDown: value - step, ArrowLeft: value - step, PageUp: value + big, PageDown: value - big, Home: min, End: max };
+    if (mark !== null && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) to[RESET_KEY] = mark;
     if (!(e.key in to)) return;
     e.preventDefault();
     set(to[e.key]);
@@ -45,6 +47,7 @@ export function Knob({ label, value, min, max, step, mark, format, onChange }: P
         aria-valuemax={max}
         aria-valuenow={value}
         aria-valuetext={format(value)}
+        aria-keyshortcuts={mark === null ? undefined : RESET_KEY}
         onKeyDown={key}
         onDblClick={() => mark !== null && set(mark)}
         onPointerDown={(e) => {
