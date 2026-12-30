@@ -33,6 +33,10 @@ En esas mezclas, el equipo sugerido quedó a 3,3 dB del espectro original; un am
 
 Es un punto de partida, no una identificación exacta: prueba los tres amplis y ajusta la ganancia de oído, porque se desvía 7 dB de media. El delay es el único efecto que detecta, y dos guitarras a la vez cuentan como una.
 
+## Atajos de teclado
+
+<kbd>Espacio</kbd> inicia o detiene la reproducción y <kbd>X</kbd> alterna entre el disco y tu equipo. Para devolver un mando a su marca roja, haz doble clic en él o pulsa <kbd>Supr</kbd> (<kbd>Delete</kbd>) cuando tenga el foco.
+
 ## Ejecutarlo
 
 Necesita Node 24 o posterior.

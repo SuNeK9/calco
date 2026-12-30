@@ -52,7 +52,7 @@ So treat the result as a strong starting point, and try all three amps. In parti
 
 Use an audio interface and headphones. Choose **My guitar** in the bar at the bottom, pick the input, then press **Set my level** and play hard for four seconds. That brings your guitar to the level the amps were compared at, so the drive setting means the same thing for you.
 
-Shortcuts: <kbd>Space</kbd> plays and stops, <kbd>X</kbd> switches between the record and your rig. Double-click a knob to send it back to its red mark.
+Shortcuts: <kbd>Space</kbd> plays and stops, <kbd>X</kbd> switches between the record and your rig. To return a knob to its red mark, double-click it or press <kbd>Delete</kbd> while it has focus.
 
 ## Browser support
 
