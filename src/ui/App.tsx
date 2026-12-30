@@ -341,10 +341,14 @@ function SongSheet() {
           aria-disabled={working}
           style={{ left: `${(r.start / duration) * 100}%`, width: `${(r.length / duration) * 100}%` }}
           onKeyDown={(e) => {
-            const d = { ArrowLeft: -1, ArrowRight: 1, PageUp: 10, PageDown: -10 }[e.key];
-            if (!d || working) return;
+            const start = {
+              ArrowLeft: r.start - 1, ArrowRight: r.start + 1,
+              PageUp: r.start + 10, PageDown: r.start - 10,
+              Home: 0, End: duration - r.length,
+            }[e.key];
+            if (working || start === undefined) return;
             e.preventDefault();
-            move(r.start + d);
+            move(start);
           }}
         >
           <span>{clock(r.start)}</span>
